@@ -102,15 +102,15 @@ export default {
 
 <template>
   <!-- the editor name is empty until the server returned it -->
-  <div v-if="editor" class="run-drafts d-flex flex-wrap align-center ga-1 mb-2">
-    <span class="text-medium-emphasis">{{ $pgettext("agents", "Review the drafts of the agents:") }}</span>
+  <div v-if="editor" class="run-drafts d-flex flex-wrap align-center ga-2 mb-2">
+    <span class="font-weight-bold">{{ $pgettext("agents", "Review agent drafts:") }}</span>
     <v-btn
       v-for="list in draftLists($pgettext)"
       :key="list.type"
       :to="{ path: list.path, query: { editor } }"
       :class="'btn-drafts-' + list.type"
-      variant="text"
-      size="small"
+      color="primary"
+      variant="tonal"
       >{{ list.text }}</v-btn
     >
   </div>
@@ -119,7 +119,7 @@ export default {
     <v-list-item
       v-for="run in runs"
       :key="run.id"
-      class="agent-run border-b rounded-0 pa-2"
+      class="agent-run border-b rounded-0 px-0 py-2"
       role="listitem"
     >
       <div class="d-flex flex-wrap align-center ga-2">
@@ -127,21 +127,21 @@ export default {
           {{ statusText(run.status) }}
         </v-chip>
         <span>{{ triggerText(run.trigger) }}</span>
-        <span class="text-medium-emphasis">{{ dateText(run.created_at) }}</span>
-        <span class="text-medium-emphasis">{{ usageText(run) }}</span>
+        <span class="muted">{{ dateText(run.created_at) }}</span>
+        <span class="muted">{{ usageText(run) }}</span>
       </div>
       <v-alert v-if="run.error" type="error" variant="tonal" class="run-error mt-2">
         {{ run.error }}
       </v-alert>
       <div v-if="run.output" class="run-output mt-2">{{ run.output }}</div>
-      <div v-if="run.steps?.length" class="run-steps text-medium-emphasis mt-2">
+      <div v-if="run.steps?.length" class="run-steps muted mt-2">
         {{
           $pgettext("agents", "Tools: %{tools}", {
             tools: run.steps.map((step) => step.name).join(", "),
           })
         }}
       </div>
-      <div v-if="run.items?.length" class="run-items text-medium-emphasis mt-1">
+      <div v-if="run.items?.length" class="run-items muted mt-1">
         <div v-for="item in run.items" :key="item.type + item.id">{{ itemText(item) }}</div>
         <div v-if="run.skipped">
           {{ $pgettext("agents", "%{count} more changes", { count: run.skipped }) }}
@@ -160,6 +160,16 @@ export default {
 </template>
 
 <style scoped>
+/* text-medium-emphasis uses the background color, which differs from the surface in some themes */
+.muted {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+/* runs start at the left edge like the tabs and the drafts */
+.agent-runs {
+  margin-inline: 0;
+}
+
 .run-output {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

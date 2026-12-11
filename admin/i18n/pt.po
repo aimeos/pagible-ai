@@ -66,6 +66,14 @@ msgid "Started manually"
 msgstr "Iniciada manualmente"
 
 msgctxt "agents"
+msgid "Active"
+msgstr "Ativo"
+
+msgctxt "agents"
+msgid "Inactive"
+msgstr "Inativo"
+
+msgctxt "agents"
 msgid "%{label} ‒ %{hint}"
 msgstr "%{label} ‒ %{hint}"
 
@@ -86,8 +94,8 @@ msgid "Runs"
 msgstr "Execuções"
 
 msgctxt "agents"
-msgid "Active"
-msgstr "Ativo"
+msgid "Status"
+msgstr "Estado"
 
 msgctxt "agents"
 msgid "Inactive agents only run when started manually"
@@ -159,7 +167,7 @@ msgid "%{count} tokens"
 msgstr "%{count} tokens"
 
 msgctxt "agents"
-msgid "Review the drafts of the agents:"
+msgid "Review agent drafts:"
 msgstr "Rever os rascunhos dos agentes:"
 
 msgctxt "agents"
@@ -188,16 +196,8 @@ msgstr ""
 "Os agentes estão desativados na configuração do servidor e não são executados"
 
 msgctxt "agents"
-msgid "Status"
-msgstr "Estado"
-
-msgctxt "agents"
 msgid "All"
 msgstr "Todos"
-
-msgctxt "agents"
-msgid "Inactive"
-msgstr "Inativo"
 
 msgctxt "agents"
 msgid "None"
