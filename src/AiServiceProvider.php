@@ -258,8 +258,8 @@ class AiServiceProvider extends Provider
                     'label' => $op,
                     'fields' => [
                         'provider' => ['type' => 'select', 'label' => 'Provider', 'options' => fn() => $providers( $types )],
-                        'model' => ['type' => 'string', 'label' => 'Model', 'max' => 100, 'pattern' => '^[A-Za-z0-9._:\/@-]+$'],
                         'api_key' => ['type' => 'string', 'label' => 'API key', 'secret' => true],
+                        'model' => ['type' => 'string', 'label' => 'Model', 'max' => 100, 'pattern' => '^[A-Za-z0-9._:\/@-]+$'],
                     ],
                 ];
             }

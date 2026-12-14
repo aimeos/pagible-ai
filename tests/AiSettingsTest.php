@@ -24,7 +24,7 @@ class AiSettingsTest extends AiTestAbstract
         $field = Settings::field( 'cms.ai.write' );
 
         $this->assertEquals( 'composite', $field['type'] );
-        $this->assertEquals( ['provider', 'model', 'api_key'], array_keys( $field['fields'] ) );
+        $this->assertEquals( ['provider', 'api_key', 'model'], array_keys( $field['fields'] ) );
         $this->assertTrue( $field['fields']['api_key']['secret'] );
         $this->assertContains( 'gemini', array_column( $field['fields']['provider']['options'], 'value' ) );
     }
